@@ -217,7 +217,7 @@ function renderPubs(pubs, cond){
                 <div class='pub-detail'>
                     <div class='pub-title'><strong>${index}. ${d.title}</strong></div>
                     <div class='pub-authors'>${d.authors.replace('Y. Weng', '<strong>Y. Weng</strong>')}</div>
-                    <div class='pub-venue'><em>${d.venue}${d.venue_abbreviation?` (<strong>${d.venue_abbreviation}</strong>)`:''}</em>,${volume?` vol. ${volume[1]},`:''}${number?` no. ${number[1]},`:''}${pages?` pp. ${pages[1]},`:''}${d.location?` ${d.location},`:''} ${d.month? months[d.month]:""}${d.software&&d.software.includes("Accepted")? "":` ${d.year}`}. ${d.info?d.info:""}</div>
+                    <div class='pub-venue'><em>${d.venue}${d.venue_abbreviation?` (<strong>${d.venue_abbreviation}</strong>)`:''}</em>,${volume?.[1]?.trim() ? ` vol. ${volume[1]},`:''}${number?.[1]?.trim() ? ` no. ${number[1]},`:''}${pages?.[1]?.trim() ? ` pp. ${pages[1]},`:''}${d.location?` ${d.location},`:''} ${d.month? months[d.month]:""}${d.software&&d.software.includes("Accepted")? "":` ${d.year}`}. ${d.info?d.info:""}</div>
                     <div class='pub-award'><strong>${d.award?d.award:""}</strong></div>
                     <div class='pub-materials' role="list" aria-label="Publication Materials">
                         ${renderPubMaterials(d)}
