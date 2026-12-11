@@ -4,12 +4,12 @@
     <!-- Meta Info for Google Search -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="EEE 360 AI-Assisted Virtual Labs | Yang Weng">
-    <meta property="og:description" content="Explore the AI-assisted EEE 360 Virtual Lab and its 12 circuit and power systems experiments.">
+    <meta property="og:title" content="EEE 360 Virtual Labs | Yang Weng">
+    <meta property="og:description" content="Explore the EEE 360 Virtual Lab and its 12 circuit and power systems experiments.">
     <meta property="og:image" content="https://yweng3.github.io/Image/Photos/Yang.jpg">
     <meta property="og:url" content="https://yweng3.github.io/Links/Software/EEE360Lab.html">
     <meta name="author" content="Yang Weng">
-    <meta name="description" content="EEE 360 AI-assisted virtual laboratory: AC circuits, three-phase power, transformers, and synchronous generators.">
+    <meta name="description" content="EEE 360 virtual laboratory: AC circuits, three-phase power, transformers, and synchronous generators.">
     <title>EEE 360 Virtual Labs | Yang Weng</title>
 
     <!-- Existing website dependencies -->
@@ -82,7 +82,7 @@
             line-height: 1.35;
             border-bottom: 3px solid var(--eee360-gold);
         }
-        /* Use full-width lab cards so the two media panels have room to be read. */
+        /* Use full-width lab cards to accommodate the three media panels. */
         .eee360-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
         .eee360-card {
             min-width: 0;
@@ -97,10 +97,10 @@
         .eee360-card:hover { box-shadow: 0 6px 22px rgba(0,0,0,0.08); transform: translateY(-2px); }
         .eee360-card h3 { margin: 0 0 12px; font-size: 1.2rem; line-height: 1.4; color: var(--eee360-maroon); }
         .eee360-card p { flex: 1; margin: 0 0 20px; font-size: 0.97rem; line-height: 1.7; }
-        /* Each lab has a paired media gallery: static image + animated demo. */
+        /* Each lab has a three-panel gallery: static image and two demonstrations. */
         .eee360-card .eee360-media-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
             align-items: stretch;
         }
@@ -132,7 +132,8 @@
             justify-content: center;
             width: 100%;
             min-width: 0;
-            padding: 10px;
+            aspect-ratio: 16 / 10;
+            padding: 8px;
             background: #f8f8f8;
             border: 1px solid var(--eee360-border);
             border-radius: 5px;
@@ -147,7 +148,7 @@
             display: block;
             width: 100%;
             max-width: 100%;
-            height: auto;
+            height: 100%;
             max-height: 340px;
             object-fit: contain;
         }
@@ -158,6 +159,15 @@
             text-align: right;
         }
 
+        /* On intermediate widths, keep both demonstrations side by side. */
+        @media (min-width: 741px) and (max-width: 1000px) {
+            .eee360-card .eee360-media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .eee360-card .eee360-media-item:first-child {
+                grid-column: 1 / -1;
+                width: min(100%, 560px);
+                justify-self: center;
+            }
+        }
         @media (max-width: 740px) {
             .eee360-content { padding: 18px 12px 48px; }
             .eee360-intro { padding: 20px 17px; }
@@ -165,8 +175,8 @@
             .eee360-grid { gap: 16px; }
             .eee360-card { padding: 17px; }
             .eee360-card .eee360-media-grid { grid-template-columns: 1fr; gap: 14px; }
-            .eee360-card .eee360-media-link { padding: 6px; }
-            .eee360-card .eee360-media-link img { max-height: none; }
+            .eee360-card .eee360-media-link { padding: 6px; aspect-ratio: auto; }
+            .eee360-card .eee360-media-link img { height: auto; max-height: none; }
             .eee360-card .eee360-view-hint { text-align: center; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -194,11 +204,11 @@
 
                     <!-- Overview: project motivation and development -->
                     <section class="eee360-intro" aria-labelledby="eee360-intro-title">
-                        <h1 id="eee360-intro-title">AI-assisted Virtual Lab Construction</h1>
-                        <p>The EEE 360 Virtual Lab consists of an MLAPP front end for student interaction and an SLX back end for circuit simulation. AI helped us develop the front end’s click-to-wire controls, Run and Reset workflow, progress messages, and measurement displays. It also helped us map students’ connections to the simulation model and build topology checks that point out wiring errors and guide students toward a correction. For the SLX back end, AI helped us select, connect, and configure Simscape blocks and troubleshoot simulation behavior. One example was modeling a capacitor branch that disconnects when students enter 0 µF. We tested the app and model together in MATLAB and checked the results against circuit theory.</p>
+                        <h1 id="eee360-intro-title">Virtual Lab Design and Implementation</h1>
+                        <p>The EEE 360 Virtual Lab combines a MATLAB App Designer (MLAPP) front end for student interaction with a Simulink (SLX) back end for circuit simulation. Students build circuits using click-to-wire controls, run and reset experiments, and examine measurement displays. Circuit topology checks identify wiring errors and guide students toward corrections. The simulation back end uses Simscape components to model circuit behavior, including a capacitor branch that disconnects when its capacitance is set to 0 µF. The app and simulation models were tested together in MATLAB, and the results were checked against circuit theory. The experiments below provide static images and animated demonstrations of key laboratory concepts and procedures.</p>
                     </section>
                     <a class="eee360-overview-image" href="../../Image/Software/EEE360Lab/EEE360_AI_Assisted_Virtual_Lab.gif" target="_blank" rel="noopener noreferrer" aria-label="View an enlarged demonstration of the EEE 360 virtual lab">
-                        <img src="../../Image/Software/EEE360Lab/EEE360_AI_Assisted_Virtual_Lab.gif" alt="EEE 360 AI-assisted virtual lab interface and circuit simulation overview">
+                        <img src="../../Image/Software/EEE360Lab/EEE360_AI_Assisted_Virtual_Lab.gif" alt="EEE 360 virtual lab interface and circuit simulation overview">
                     </a>
                     <p class="eee360-image-note">Virtual lab overview (click to view the full GIF)</p>
 
@@ -217,13 +227,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab01_Introduction.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 01 Introduction">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab01_Introduction.gif" alt="Virtual lab demonstration: Lab 01 Introduction">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab01_Introduction.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 01 Introduction">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab01_Introduction.gif" alt="Virtual lab demonstration 1: Lab 01 Introduction">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab01_Introduction_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 01 Introduction">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab01_Introduction_1.gif" alt="Virtual lab demonstration 2: Lab 01 Introduction">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 02 The Wattmeter</h3>
@@ -236,13 +252,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab02_The_Wattmeter.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 02 The Wattmeter">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab02_The_Wattmeter.gif" alt="Virtual lab demonstration: Lab 02 The Wattmeter">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab02_The_Wattmeter.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 02 The Wattmeter">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab02_The_Wattmeter.gif" alt="Virtual lab demonstration 1: Lab 02 The Wattmeter">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab02_The_Wattmeter_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 02 The Wattmeter">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab02_The_Wattmeter_1.gif" alt="Virtual lab demonstration 2: Lab 02 The Wattmeter">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 03 Power Factor</h3>
@@ -255,13 +277,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab03_Power_Factor.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 03 Power Factor">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab03_Power_Factor.gif" alt="Virtual lab demonstration: Lab 03 Power Factor">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab03_Power_Factor.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 03 Power Factor">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab03_Power_Factor.gif" alt="Virtual lab demonstration 1: Lab 03 Power Factor">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab03_Power_Factor_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 03 Power Factor">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab03_Power_Factor_1.gif" alt="Virtual lab demonstration 2: Lab 03 Power Factor">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                         </div>
                     </section>
@@ -281,13 +309,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab04_Three_Phase_Circuits.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 04 Three-Phase Circuits">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab04_Three_Phase_Circuits.gif" alt="Virtual lab demonstration: Lab 04 Three-Phase Circuits">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab04_Three_Phase_Circuits.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 04 Three-Phase Circuits">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab04_Three_Phase_Circuits.gif" alt="Virtual lab demonstration 1: Lab 04 Three-Phase Circuits">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab04_Three_Phase_Circuits_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 04 Three-Phase Circuits">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab04_Three_Phase_Circuits_1.gif" alt="Virtual lab demonstration 2: Lab 04 Three-Phase Circuits">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 05 Three-Phase Power</h3>
@@ -300,13 +334,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab05_Three_Phase_Power.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 05 Three-Phase Power">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab05_Three_Phase_Power.gif" alt="Virtual lab demonstration: Lab 05 Three-Phase Power">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab05_Three_Phase_Power.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 05 Three-Phase Power">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab05_Three_Phase_Power.gif" alt="Virtual lab demonstration 1: Lab 05 Three-Phase Power">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab05_Three_Phase_Power_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 05 Three-Phase Power">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab05_Three_Phase_Power_1.gif" alt="Virtual lab demonstration 2: Lab 05 Three-Phase Power">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 06 Two-Wattmeter Method</h3>
@@ -319,13 +359,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab06_Two_Wattmeter_Method.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 06 Two-Wattmeter Method">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab06_Two_Wattmeter_Method.gif" alt="Virtual lab demonstration: Lab 06 Two-Wattmeter Method">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab06_Two_Wattmeter_Method.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 06 Two-Wattmeter Method">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab06_Two_Wattmeter_Method.gif" alt="Virtual lab demonstration 1: Lab 06 Two-Wattmeter Method">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab06_Two_Wattmeter_Method_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 06 Two-Wattmeter Method">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab06_Two_Wattmeter_Method_1.gif" alt="Virtual lab demonstration 2: Lab 06 Two-Wattmeter Method">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                         </div>
                     </section>
@@ -345,13 +391,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab07_Ferromagnetic_Core.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 07 Ferromagnetic Core">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab07_Ferromagnetic_Core.gif" alt="Virtual lab demonstration: Lab 07 Ferromagnetic Core">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab07_Ferromagnetic_Core.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 07 Ferromagnetic Core">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab07_Ferromagnetic_Core.gif" alt="Virtual lab demonstration 1: Lab 07 Ferromagnetic Core">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab07_Ferromagnetic_Core_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 07 Ferromagnetic Core">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab07_Ferromagnetic_Core_1.gif" alt="Virtual lab demonstration 2: Lab 07 Ferromagnetic Core">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 08 Transformer Equivalent Circuit</h3>
@@ -364,13 +416,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab08_Transformer_Equivalent_Circuit.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 08 Transformer Equivalent Circuit">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab08_Transformer_Equivalent_Circuit.gif" alt="Virtual lab demonstration: Lab 08 Transformer Equivalent Circuit">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab08_Transformer_Equivalent_Circuit.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 08 Transformer Equivalent Circuit">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab08_Transformer_Equivalent_Circuit.gif" alt="Virtual lab demonstration 1: Lab 08 Transformer Equivalent Circuit">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab08_Transformer_Equivalent_Circuit_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 08 Transformer Equivalent Circuit">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab08_Transformer_Equivalent_Circuit_1.gif" alt="Virtual lab demonstration 2: Lab 08 Transformer Equivalent Circuit">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 09 The Autotransformer</h3>
@@ -383,13 +441,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab09_The_Autotransformer.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 09 The Autotransformer">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab09_The_Autotransformer.gif" alt="Virtual lab demonstration: Lab 09 The Autotransformer">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab09_The_Autotransformer.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 09 The Autotransformer">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab09_The_Autotransformer.gif" alt="Virtual lab demonstration 1: Lab 09 The Autotransformer">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab09_The_Autotransformer_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 09 The Autotransformer">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab09_The_Autotransformer_1.gif" alt="Virtual lab demonstration 2: Lab 09 The Autotransformer">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                         </div>
                     </section>
@@ -409,13 +473,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab10_Alternator_Under_Load.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 10 Alternator Under Load">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab10_Alternator_Under_Load.gif" alt="Virtual lab demonstration: Lab 10 Alternator Under Load">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab10_Alternator_Under_Load.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 10 Alternator Under Load">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab10_Alternator_Under_Load.gif" alt="Virtual lab demonstration 1: Lab 10 Alternator Under Load">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab10_Alternator_Under_Load_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 10 Alternator Under Load">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab10_Alternator_Under_Load_1.gif" alt="Virtual lab demonstration 2: Lab 10 Alternator Under Load">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 11 Alternator Synchronization</h3>
@@ -428,13 +498,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab11_Alternator_Synchronization.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 11 Alternator Synchronization">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab11_Alternator_Synchronization.gif" alt="Virtual lab demonstration: Lab 11 Alternator Synchronization">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab11_Alternator_Synchronization.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 11 Alternator Synchronization">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab11_Alternator_Synchronization.gif" alt="Virtual lab demonstration 1: Lab 11 Alternator Synchronization">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab11_Alternator_Synchronization_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 11 Alternator Synchronization">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab11_Alternator_Synchronization_1.gif" alt="Virtual lab demonstration 2: Lab 11 Alternator Synchronization">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                             <article class="eee360-card">
                                 <h3>Lab 12 Alternator Power</h3>
@@ -447,13 +523,19 @@
                                         </a>
                                     </figure>
                                     <figure class="eee360-media-item">
-                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Animated demonstration</figcaption>
-                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab12_Alternator_Power.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration for Lab 12 Alternator Power">
-                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab12_Alternator_Power.gif" alt="Virtual lab demonstration: Lab 12 Alternator Power">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 1</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab12_Alternator_Power.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 1 for Lab 12 Alternator Power">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab12_Alternator_Power.gif" alt="Virtual lab demonstration 1: Lab 12 Alternator Power">
+                                        </a>
+                                    </figure>
+                                    <figure class="eee360-media-item">
+                                        <figcaption class="eee360-media-label"><i class="fas fa-play-circle" aria-hidden="true"></i> Demonstration 2</figcaption>
+                                        <a class="eee360-media-link" href="../../Image/Software/EEE360Lab/Lab12_Alternator_Power_1.gif" target="_blank" rel="noopener noreferrer" aria-label="View the full GIF demonstration 2 for Lab 12 Alternator Power">
+                                            <img loading="lazy" decoding="async" src="../../Image/Software/EEE360Lab/Lab12_Alternator_Power_1.gif" alt="Virtual lab demonstration 2: Lab 12 Alternator Power">
                                         </a>
                                     </figure>
                                 </div>
-                                <div class="eee360-view-hint">Click either image to view full size</div>
+                                <div class="eee360-view-hint">Click any image to view full size</div>
                             </article>
                         </div>
                     </section>
