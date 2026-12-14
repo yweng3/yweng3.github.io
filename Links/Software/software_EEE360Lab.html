@@ -188,9 +188,20 @@
 </head>
 <body data-site-section="teaching">
     <div class="row">
-        <!-- Load the same global menu used by the other site pages. -->
-        <div id="menu-placeholder"><a class="menu-loading" href="../../menu.html">Navigation</a></div>
-        <noscript><p class="site-notice">Enable JavaScript to use the shared navigation and live listings. <a href="../../menu.html">View all navigation links</a>.</p></noscript>
+        <!-- Top-bar Menu -->
+        <div id="menu-placeholder"></div>
+        <script>
+            fetch("../../menu.html")
+                .then(response => {
+                    if (!response.ok) throw new Error("Could not load menu.html");
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById("menu-placeholder").innerHTML = html;
+                    document.getElementById("menu-group").classList.add("current");
+                })
+                .catch(error => console.error("Menu loading error:", error));
+        </script>
         
 
         <!-- Page title, matching the original Products page structure. -->
